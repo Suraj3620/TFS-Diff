@@ -1,0 +1,75 @@
+{
+    "name": "CV_Attn_Fold_2",
+    "phase": "train",
+    "gpu_ids": [
+        0
+    ],
+    "path": {
+        "log": "experiments/CV_Attn_3D_UNet/logs",
+        "tb_logger": "experiments/CV_Attn_3D_UNet/tb_logger",
+        "results": "experiments/CV_Attn_3D_UNet/results",
+        "checkpoint": "experiments/CV_Attn_3D_UNet/checkpoints",
+        "resume_state": null
+    },
+    "datasets": {
+        "train": {
+            "name": "CT_Dose_Dataset_3D_Lazy",
+            "mode": "CT_Dose_3D_Lazy",
+            "dataroot": "data/CT_Dose_Dataset/folds/fold_2/train_index.csv",
+            "patch_size": 32,
+            "input_size": 16,
+            "batch_size": 4,
+            "num_workers": 4,
+            "use_shuffle": true,
+            "subset_fraction": 1.0
+        },
+        "val": {
+            "name": "CT_Dose_Dataset_3D_Lazy",
+            "mode": "CT_Dose_3D_Lazy",
+            "dataroot": "data/CT_Dose_Dataset/folds/fold_2/val_index.csv",
+            "patch_size": 32,
+            "input_size": 16,
+            "batch_size": 1,
+            "num_workers": 1,
+            "subset_fraction": 0.2
+        }
+    },
+    "model": {
+        "which_model_G": "unet_3d_attn",
+        "diffusion": {
+            "image_size": 32,
+            "channels": 1,
+            "conditional": true
+        },
+        "beta_schedule": {
+            "train": {
+                "schedule": "linear",
+                "n_timestep": 1000,
+                "linear_start": 0.0001,
+                "linear_end": 0.02
+            },
+            "val": {
+                "schedule": "linear",
+                "n_timestep": 1000,
+                "linear_start": 0.0001,
+                "linear_end": 0.02
+            }
+        }
+    },
+    "train": {
+        "n_iter": 30000,
+        "val_freq": 1000,
+        "save_checkpoint_freq": 2000,
+        "print_freq": 100,
+        "optimizer": {
+            "type": "adamw",
+            "lr": 5e-05,
+            "weight_decay": 0.0
+        },
+        "lr_scheduler": {
+            "type": "cosine_annealing",
+            "eta_min": 1e-06
+        },
+        "loss_type": "l2"
+    }
+}
